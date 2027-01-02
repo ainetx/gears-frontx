@@ -91,8 +91,9 @@ Templates pin these same packages, but their pins are governed in the templates 
 Third-party dependencies are pinned to exact versions so installs are deterministic.
 
 - **Exact pins everywhere** — every non-`@gears-frontx` dependency in `packages/*` declares an exact version, never a range. Templates pin the same way in their own repository.
-- **21-day eligibility** — a version may only be pinned once it has been published for at least 21 days, so a just-released version is never pulled in before it has been vetted.
-- **One exception** — the `@gears-frontx/mfes` → `@gears-frontx/gts-plugin` edge stays a semver range, per the ecosystem-distribution rule, to avoid forcing two copies of the MFE runtime into one tree.
+- **21-day eligibility** — a version may only be pinned once it has been published for at least 21 days, so a just-released version is never pulled in before it has been vetted. See the security fix exception below.
+- **Security fixes** — if a published advisory affects the version in use, the lowest compatible fixed version may be pinned early. The PR links the advisory and shows that the fix was published by the package's known maintainers or release workflow, was built from the tagged source (npm provenance, or a comparison with a fresh build), adds no new install script and has no advisory itself.
+- **Exact pin exception** — the `@gears-frontx/mfes` → `@gears-frontx/gts-plugin` edge stays a semver range, per the ecosystem-distribution rule, to avoid forcing two copies of the MFE runtime into one tree.
 
 ## Publishing
 

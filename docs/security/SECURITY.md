@@ -363,8 +363,9 @@ FrontX enforces dependency security through multiple complementary mechanisms:
 Per [`CONTRIBUTING.md`](../../CONTRIBUTING.md#dependency-pinning):
 
 - **Exact pins everywhere** — every non-`@gears-frontx` dependency in `packages/*` declares an exact version, never a range
-- **21-day eligibility** — a version may only be pinned once it has been published for at least 21 days, so a just-released version is never pulled in before it has been vetted
-- **One exception** — the `@gears-frontx/mfes` → `@gears-frontx/gts-plugin` peer edge stays a semver range; `policy:version-check` blocks publishing `mfes` if that range is an exact pin or unsatisfiable
+- **21-day eligibility** — a version may only be pinned once it has been published for at least 21 days, so a just-released version is never pulled in before it has been vetted. See the security fix exception below
+- **Security fixes** — if a published advisory affects the version in use, the lowest compatible fixed version may be pinned early. The PR links the advisory and shows that the fix was published by the package's known maintainers or release workflow, was built from the tagged source (npm provenance, or a comparison with a fresh build), adds no new install script and has no advisory itself
+- **Exact pin exception** — the `@gears-frontx/mfes` → `@gears-frontx/gts-plugin` peer edge stays a semver range; `policy:version-check` blocks publishing `mfes` if that range is an exact pin or unsatisfiable
 - **Shared test tooling guard** — `npm run lint:deps` fails when a workspace's Vitest/Testing Library/jsdom version drifts from the root pin
 
 ### Centralized Version Pinning
